@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>حالت مطالعه</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body>
+<header>
+  <button id="back">بازگشت</button>
+  <button id="toggle" aria-expanded="false">تنظیمات متن</button>
+</header>
+<section id="panel" hidden>
+  <label>فونت
+    <select id="font">
+      <option value="Vazirmatn">وزیرمتن</option>
+      <option value="sans-serif">بدون سریف گوشی</option>
+      <option value="serif">سریف گوشی</option>
+      <option value="monospace">هم‌عرض</option>
+      <option value="Custom">فونت خودم</option>
+    </select>
+  </label>
+  <label>افزودن فونت از فایل
+    <input id="file" type="file" accept=".ttf,.otf,.woff,.woff2">
+  </label>
+  <label>اندازه <input id="size" type="range" min="14" max="30"></label>
+  <label>فاصلهٔ خطوط <input id="line" type="range" min="1.4" max="2.6" step="0.1"></label>
+  <label>رنگ
+    <select id="theme">
+      <option value="auto">مطابق گوشی</option>
+      <option value="light">روشن</option>
+      <option value="sepia">کاغذی</option>
+      <option value="dark">تیره</option>
+    </select>
+  </label>
+  <p id="msg" role="status"></p>
+</section>
+<main>
+  <h1 id="title" dir="auto"></h1>
+  <p id="byline" dir="auto"></p>
+  <article id="content"></article>
+</main>
+<script src="lib/purify.min.js"></script>
+<script src="reader.js"></script>
+</body>
+</html>
