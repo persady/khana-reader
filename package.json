@@ -1,0 +1,6 @@
+{
+  "name": "khana-reader",
+  "private": true,
+  "scripts": { "build": "node build.js" },
+  "dependencies": { "@mozilla/readability": "0.6.0", "dompurify": "^3.2.6", "vazirmatn": "33.0.3" }
+}
