@@ -6,7 +6,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: npm install && npm run build
+        with:
+          node-version: 22
+      - run: unzip -o khana-reader.zip && sed -i 's/"1.0.0"/"1.0.1"/' src/manifest.json && npm install && npm run build
       - uses: actions/upload-artifact@v4
-        with: { name: khana-reader, path: dist/ }
+        with:
+          name: khana-reader
+          path: dist/
