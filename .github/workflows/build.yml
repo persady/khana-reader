@@ -10,11 +10,12 @@ jobs:
           node-version: 22
       - name: Build
         run: |
-          ls -la
           if [ ! -f src/manifest.json ]; then
             unzip -o khana-reader*.zip
           fi
-          sed -i 's/"1.0.0"/"1.0.1"/' src/manifest.json
+          sed -i 's/"1.0.0"/"1.0.2"/' src/manifest.json
+          sed -i 's/\$("content")\.innerHTML = DOMPurify\.sanitize(a\.content, {/$("content").replaceChildren(DOMPurify.sanitize(a.content, { RETURN_DOM_FRAGMENT: true,/; s/FORBID_ATTR: \["style"\] });/FORBID_ATTR: ["style"] }));/' src/reader.js
+          grep -q replaceChildren src/reader.js
           npm install
           npm run build
       - uses: actions/upload-artifact@v4
